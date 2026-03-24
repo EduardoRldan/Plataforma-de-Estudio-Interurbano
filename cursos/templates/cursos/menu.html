@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {%load static%}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+</head>
+<body>
+    <main class="contenedor">
+        <section class="bienvenida">
+            <h1>Hola, {{ nombre_alumno }} </h1>
+            <p>Tienes <strong>{{ tareas_pendientes }}</strong> tareas pendientes para esta semana.</p>
+        </section>
+
+        <section class="mis-cursos">
+            <h2>Mis Cursos Activos</h2>
+            
+            <div class="grilla-cursos">
+                {% for curso in cursos_activos %}
+                    <article class="tarjeta-curso">
+                        <div class="curso-info">
+                            <span class="etiqueta">Nuevo</span>
+                            <h3>{{ curso.titulo }}</h3>
+                            <p>{{ curso.descripcion|truncatewords:6 }}</p>
+                            
+                            <div class="barra-progreso-fondo">
+                                <div class="barra-progreso-llena" style="width: 0%;"></div>
+                            </div>
+                            <span class="porcentaje">0% completado</span>
+                        </div>
+                        <a href="{% url 'detalle_curso' curso.id %}" class="btn-entrar" style="text-decoration: none; text-align: center; display: block;">
+    Continuar
+</a>
+                    </article>
+                
+                {% empty %}
+                    <div class="mensaje-vacio" style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: #6b7280;">
+                        <p>Aún no hay cursos disponibles en la plataforma. ¡Vuelve pronto!</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>
